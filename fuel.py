@@ -1,24 +1,32 @@
-
-
-def get_fraction_percentage(fraction):
-    try:
-        numerator, denominator = map(int, fraction.split('/'))
-        if denominator == 0:
-            return "Error: Division by zero is not allowed."
-        percentage = (numerator / denominator) * 100
-        if percentage == 1:
-            print("E")
-        elif percentage == 99:
-            print("F")
-        else:
-            return f"{percentage:.0f}%"
-    except ValueError:
-        return "Invalid input. Please enter a valid fraction in the format X/Y."
-
 def main():
-    fraction = input("Enter a fraction (X/Y): ")
-    print(get_fraction_percentage(fraction))
+    percentage = get_percentage()
+    print(fuel_gauge(percentage))
+
+
+def get_percentage():
+    while True:
+        fraction = input("Please enter a fraction (X/Y): ")
+        try:
+            numerator, denominator = fraction.split("/")
+            numerator, denominator = int(numerator), int(denominator)
+            if denominator == 0:
+                raise ZeroDivisionError
+            if numerator < 0 or denominator < 0 or numerator > denominator:
+                raise ValueError("Invalid fraction.")
+            return round(numerator / denominator * 100)
+        except (ValueError, ZeroDivisionError):
+            print("Invalid input. Please try again.")
+            pass  # invalid input -> prompt again
+
+
+def fuel_gauge(percentage):
+    if percentage <= 1:
+        return "E"
+    elif percentage >= 99:
+        return "F"
+    else:
+        return f"{percentage}%"
+
 
 if __name__ == "__main__":
     main()
-
