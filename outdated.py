@@ -14,41 +14,43 @@ months = [
     "December"
 ]
 
-def convert_date(date_str):
-    parts = date_str.split()
+def get_date(input_date):
+    """Parses a date string and returns a tuple of (year, month, day)."""
+
+    try:
+        if "/" in input_date:
+            month, day, year = input_date.split("/")
+            month = int(month)
+            day = int(day)
+            year = int(year)
+            print(f"{year}-{month:02}-{day:02}")
 
 
-    year = parts[2]
-    day = parts[0][:-2]  # Remove ordinal suffix (st, nd, rd, th)
-    
+        else:
+            month, day, year = input_date.split()
+            if month in months and "," in day:
+                month = int(months.index(month)) + 1
+                day = int(day.removesuffix(","))
+                year = int(year)
+                print(f"{year}-{month:02}-{day:02}")
+            else:
+                raise ValueError
 
-    # Add leading zero if single digit
-    if len(day) < 2:
-        day = "0" + day
+        if 1 <= day <= 31 and 1 <= month <= 12 and len(str(year)) == 4:
+            return year, month, day
+        else:
+            raise ValueError
 
-    # Find month number and add leading zero if needed
-    month = str(months.index(parts[1]) + 1)
-    if len(month) < 2:
-        month = "0" + month
+    except (ValueError, IndexError):
+        pass
 
-    return f"{year}-{month}-{day}"
-
-#date = input("Date: ")
-#print(convert_date(date))
-
-
-
-
-def get_date(prompt):
-    while True:
-        try:
-            return int(input(prompt))
-        except ValueError:
-            pass
 
 def main():
-    date = input("Date: ")
-    print(convert_date(date))
+    while True:
+        input_date = input("Enter a date: ")
+        get_date(input_date)
+        break
+
 
 if __name__ == "__main__":
     main()
