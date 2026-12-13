@@ -1,0 +1,4 @@
+Ask user to input menu item.
+After each inputted item, display the total cost of all items inputted thus far, prefixed with a dollar sign ($) and formatted to two decimal places.
+To end use CTRL + D
+Add prices and display total cost at the end.

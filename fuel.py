@@ -5,17 +5,17 @@ def main():
 
 def get_percentage():
     while True:
-        fraction = input("Please enter a fraction (X/Y): ")
+        fraction = input("Fraction: ").strip()
         try:
             numerator, denominator = fraction.split("/")
             numerator, denominator = int(numerator), int(denominator)
             if denominator == 0:
                 raise ZeroDivisionError
-            if numerator < 0 or denominator < 0 or numerator > denominator:
+            elif numerator < 0 or denominator < 0 or numerator > denominator:
                 raise ValueError("Invalid fraction.")
             return round(numerator / denominator * 100)
         except (ValueError, ZeroDivisionError):
-            print("Invalid input. Please try again.")
+
             pass  # invalid input -> prompt again
 
 

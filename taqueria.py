@@ -1,9 +1,4 @@
-import re
-
-
-# Get the uppercase chars of a string.
-def get_upper_chars(string):
-    return "".join([char for char in string if char.isupper()]).upper()
+# A small program that calculates the total cost of items ordered from a menu.
 
 menu = {
     "Baja Taco": 4.25,
@@ -19,7 +14,22 @@ menu = {
 
 # Store the price of each accepted item so it can be added to the total.
 cost = []
-loop = True
+
+
+while True:
+    try:
+        item = input("Item: ").strip().title()
+    except EOFError:
+        break
+    if item in menu:
+        cost.append(menu[item])
+        total_cost = sum(cost)
+        print(f"Total: ${total_cost:.2f}")
+    else:
+        pass
+
+            
+    # Get the price of the item from the menu dictionary.
 
 
 total_cost = sum(cost)
