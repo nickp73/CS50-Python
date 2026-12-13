@@ -42,7 +42,7 @@ def main():
         if result:
             year, month, day = result
             print(f"{year}-{month:02}-{day:02}")
-        break
+            break
 
 if __name__ == "__main__":
     main()
