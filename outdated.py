@@ -37,11 +37,12 @@ def get_date(input_date):
 # Main function to run the program
 def main():
     while True:
-        input_date = input("Date: ")
+        input_date = input("Date: ").strip()
         result = get_date(input_date)
         if result:
             year, month, day = result
             print(f"{year}-{month:02}-{day:02}")
+        break
 
 if __name__ == "__main__":
     main()
