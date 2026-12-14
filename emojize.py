@@ -1,8 +1,4 @@
 import emoji
 
-#
-print(emoji.emojize('Python is :thumbs_up:'))
-
-print(emoji.emojize("Python is fun :red_heart:"))
-
-#print(emoji.emojize('Python is :thumbs_up:'))
+user_input = input("Input: ")
+print(emoji.emojize(user_input, language='alias'))
