@@ -1,6 +1,7 @@
 import mimetypes
 import os
 
+
 def get_file_mime_type(filename):
 
     # Use mimetypes.guess_type to get the MIME type
