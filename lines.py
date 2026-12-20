@@ -14,7 +14,7 @@ def count_lines_in_file():
             with open(sys.argv[1]) as file:
                 counter = 0
                 for line in file:
-                    if line.strip() and not line.strip().startswith("#"):
+                    if line.isspace() == False and not line.strip().startswith("#",) and not line.strip().startswith('"""') and not line.strip().startswith("'''"):
                         counter += 1
     except FileNotFoundError:
             sys.exit("File does not exist")
@@ -23,5 +23,5 @@ def count_lines_in_file():
     return counter
 
 counter = count_lines_in_file()
-print("Total Number of lines in the file:", counter)
+print(counter)
 
