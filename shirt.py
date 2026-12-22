@@ -1,31 +1,38 @@
+import os
 import sys
 
 from PIL import Image, ImageOps
 
 
+# main function to handle command-line arguments and call the convert_image function
 def main():
+    convert_image()
     if len(sys.argv) < 3:
         sys.exit("Too few command-line arguments")
     elif len(sys.argv) >= 4:
         sys.exit("Too many command-line arguments")
     elif not sys.argv[1].endswith((".jpg", ".jpeg", ".png")) or not sys.argv[2].endswith((".jpg", ".jpeg", ".png")):
         sys.exit("Invalid input")
-    elif sys.argv[1].split(".")[1] != sys.argv[2].split(".")[1]:
+    elif os.path.splitext(sys.argv[1])[1] != os.path.splitext(sys.argv[2])[1]:
         sys.exit("Input and output have different extensions")
-    convert_image(sys.argv[1], sys.argv[2])
 
 
-def convert_image(input_file, output_file):
+
+# Function to convert the image by overlaying the shirt.png onto the input image and saving it as the output image
+def convert_image():
     try:
-        with Image.open(sys.argv[1]) as im:
-            im = ImageOps.fit(im, (600, 600), Image.size)
-            im.save(sys.argv[2])
+        with Image.open(sys.argv[1]) as photo:
+            shirt = Image.open("shirt.png")
+            photo = ImageOps.fit(photo, shirt.size)
+            photo.paste(shirt,shirt)
+            photo.save(sys.argv[2])
     except FileNotFoundError:
-        sys.exit("Input file does not exist")
+        sys.exit("Input does not exist")
     except OSError:
         sys.exit("Invalid input")
+    except Exception as e:  # noqa: BLE001
+        sys.exit(f"An error occurred: {e}")
+    return photo
 
-
-
-#shirt_size = shirtPic.size
-#ImageOps.fit(sys.argv[1], (600, 600))
+if __name__ == "__main__":
+    main()
